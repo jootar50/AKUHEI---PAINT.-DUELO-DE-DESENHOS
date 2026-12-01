@@ -1,0 +1,26 @@
+{
+  "name": "duelo-de-desenho",
+  "version": "0.4.0",
+  "private": true,
+  "description": "App multiplayer de competição artística entre amigos",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "copy:socket-client": "node scripts/copy-socket-client.js",
+    "android:add": "npx cap add android",
+    "android:sync": "npm run copy:socket-client && npx cap sync android",
+    "android:open": "npx cap open android",
+    "android:build:debug": "npm run android:sync && cd android && gradlew.bat assembleDebug"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1",
+    "@capacitor/core": "^7.4.3",
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "@capacitor/android": "^7.4.3"
+  }
+}
