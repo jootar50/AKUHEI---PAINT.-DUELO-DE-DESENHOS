@@ -1,0 +1,14 @@
+{
+  "appId": "com.jcarogom.duelodedesenho",
+  "appName": "Duelo de Desenho",
+  "webDir": "public",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0
+    }
+  }
+}

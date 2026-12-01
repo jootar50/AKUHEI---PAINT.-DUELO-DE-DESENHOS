@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Duelo de Desenho</title><meta name="theme-color" content="#10151d"><meta name="description" content="Desenhe, dispute e descubra o impostor com seus amigos."><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/icon-192.png"><link rel="stylesheet" href="style.css"></head>
+<body><main class="shell">
+<header><div class="brand">✦ DUELO <span>DE DESENHO</span></div><div class="tag">COMPETIÇÃO ENTRE AMIGOS</div></header>
+<section id="home" class="panel">
+  <h1>Mostre seu talento.</h1><p>O mesmo desafio. O mesmo tempo. Que vença o melhor desenho.</p>
+  <label>Seu nome artístico</label><input id="playerName" maxlength="20" placeholder="Ex.: LápisMágico">
+  <div class="actions"><button id="createBtn" class="primary">Criar sala</button></div>
+  <div class="join"><input id="roomCode" maxlength="6" placeholder="CÓDIGO DA SALA"><button id="joinBtn">Entrar</button></div>
+  <p id="homeError" class="error"></p>
+</section>
+<section id="lobby" class="panel hidden">
+  <div class="roomline"><div><small>CÓDIGO DA SALA</small><strong id="roomCodeLabel">------</strong></div><button id="copyBtn">Copiar código</button></div>
+  <h2>Artistas na sala</h2><div id="players" class="players"></div>
+  <div id="modePicker" class="mode-picker hidden"><label for="modeSelect">Modo de jogo</label><select id="modeSelect"><option value="classic">Duelo clássico — melhor desenho</option><option value="impostor">Impostor — descubra quem recebeu outro tema</option></select><p class="muted" id="modeHelp">Todos desenham o mesmo tema e votam no melhor desenho.</p></div>
+  <p class="muted">Compartilhe o código com seus amigos. São necessários pelo menos 2 jogadores.</p>
+  <button id="startBtn" class="primary hidden">Iniciar duelo</button><p id="lobbyStatus" class="muted"></p>
+</section>
+<section id="game" class="panel hidden">
+  <div class="gamebar"><div><small>DESAFIO</small><h2 id="topic">Desenhe...</h2></div><div class="timer" id="timer">01:30</div></div>
+  <div class="tools"><label>Cor <input type="color" id="color" value="#222222"></label><label>Pincel <input type="range" id="size" min="1" max="30" value="5"></label><button id="eraserBtn">Borracha</button><button id="clearBtn">Limpar</button></div>
+  <canvas id="canvas" width="1000" height="650"></canvas>
+  <div class="actions"><button id="submitBtn" class="primary">Entregar desenho</button><span id="submitStatus" class="muted"></span></div>
+</section>
+<section id="voting" class="panel hidden"><h2>Galeria anônima</h2><p>Escolha o desenho que você considera melhor. Seu próprio desenho não pode receber seu voto.</p><div id="gallery" class="gallery"></div><p id="voteStatus" class="muted"></p></section>
+<section id="impostorVoting" class="panel hidden"><h2>Quem é o impostor?</h2><p>Observe os desenhos e escolha o artista que recebeu um tema diferente. Os nomes estão ocultos até o resultado.</p><div id="impostorGallery" class="gallery"></div><p id="impostorVoteStatus" class="muted"></p></section>
+<section id="guess" class="panel hidden"><h2>Palpite final do Impostor</h2><p>Você sobreviveu à votação. Agora tente descobrir qual era o tema verdadeiro do grupo.</p><label for="guessInput">Qual era o tema do grupo?</label><input id="guessInput" maxlength="50" placeholder="Digite seu palpite"><button id="guessBtn" class="primary">Enviar palpite</button><p id="guessStatus" class="muted"></p></section>
+<section id="waitingGuess" class="panel hidden"><h2>Última chance do Impostor</h2><p>O impostor está tentando adivinhar o tema verdadeiro. O resultado aparecerá para todos em seguida.</p></section>
+<section id="results" class="panel hidden"><h2>Resultado do duelo</h2><div id="resultsList"></div><button id="nextBtn" class="primary">Nova rodada</button></section>
+<footer>DUELO DE DESENHO · APP · VERSÃO 0.3</footer></main><script src="/server-config.js"></script><script src="/vendor/socket.io.min.js"></script><script src="app.js"></script></body></html>
